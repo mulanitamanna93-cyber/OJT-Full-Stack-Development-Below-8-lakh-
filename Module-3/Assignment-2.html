@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Object</title>
+</head>
+<body>
+
+<h2>Employee Details</h2>
+<p id="output"></p>
+
+<script>
+let employee = {
+    id: 1,
+    name: "Rahul",
+    age: 25,
+    department: "Sales"
+};
+
+// Add salary
+employee.salary = 30000;
+
+// Update department
+employee.department = "IT";
+
+// Delete age
+delete employee.age;
+
+document.getElementById("output").innerHTML =
+    "ID: " + employee.id + "<br>" +
+    "Name: " + employee.name + "<br>" +
+    "Department: " + employee.department + "<br>" +
+    "Salary: " + employee.salary;
+</script>
+
+</body>
+</html>
