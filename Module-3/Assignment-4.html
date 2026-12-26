@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Salary Filter</title>
+</head>
+<body>
+<h2>Employee Salary Above 40000</h2>
+<p id="output"></p>
+<script>
+let employees = [
+    {id: 1, name: "Rahul", salary: 30000},
+    {id: 2, name: "Amit", salary: 50000},
+    {id: 3, name: "Priya", salary: 70000},
+    {id: 4, name: "John", salary: 25000},
+    {id: 5, name: "Sneha", salary: 60000}
+];
+let result = employees.filter(function(emp) {
+    return emp.salary > 40000;
+});
+let output = "";
+
+result.forEach(function(emp) {
+    output += emp.name + " - " + emp.salary + "<br>";
+});
+document.getElementById("output").innerHTML = output;
+</script>
+</body>
+</html>
