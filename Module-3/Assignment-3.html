@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Array</title>
+</head>
+<body>
+
+<h2>Student Names</h2>
+
+<h3>Using For Loop</h3>
+<p id="output1"></p>
+
+<h3>Using forEach()</h3>
+<p id="output2"></p>
+
+<script>
+let students = [
+    "Rahul", "Amit", "Priya", "Sneha", "John",
+    "Neha", "Riya", "Pooja", "Karan", "Anjali"
+];
+
+let result1 = "";
+
+for (let i = 0; i < students.length; i++) {
+    result1 += students[i] + "<br>";
+}
+
+document.getElementById("output1").innerHTML = result1;
+
+let result2 = "";
+
+students.forEach(function(name) {
+    result2 += name + "<br>";
+});
+
+document.getElementById("output2").innerHTML = result2;
+</script>
+
+</body>
+</html>
