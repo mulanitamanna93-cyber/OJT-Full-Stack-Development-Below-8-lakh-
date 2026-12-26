@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Promise Simulation</title>
+</head>
+<body>
+
+<h2>Student Result</h2>
+<p id="output"></p>
+
+<script>
+let marks = 75;
+let result = new Promise(function(resolve, reject) {
+    if (marks >= 40) {
+        resolve("Student Passed");
+    } else {
+        reject("Student Failed");
+    }
+});
+result
+.then(function(message) {
+    document.getElementById("output").innerHTML = message;
+})
+.catch(function(error) {
+    document.getElementById("output").innerHTML = error;
+});
+</script>
+</body>
+</html>
