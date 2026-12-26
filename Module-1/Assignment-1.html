@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Personal Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 30px;
+        }
+      .profile {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 30px;
+            max-width: 850px;
+            width: 100%;
+            margin: auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
+        .profile-image {
+            width: 220px;
+            flex-shrink: 0;
+        }
+        .profile-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        .description {
+            flex: 1;
+        }
+       h1 {
+            font-size: 2rem;
+            color: #333;
+        }
+      p {
+            color: #555;
+            line-height: 1.6;
+        }
+        @media (max-width: 768px) {
+            .profile-image {
+                width: 150px;
+            }
+          h1 {
+                font-size: 1.5rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+          .profile-image {
+                width: 100%;
+                max-width: 220px;
+            }
+        }
+    </style>
+</head>
+  <body>
+  <div class="profile">
+
+        <div class="profile-image">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330"
+                 alt="Profile Photo">
+        </div>
+      <div class="description">
+
+            <h1>Hello, I'm Tamanna!</h1>
+            <h3>Web Development Student</h3>
+   <p> I am a student interested in web development
+       and programming. I enjoy learning new technologies
+      and creating beautiful websites.
+            </p>
+
+            <p>
+                <b>Skills:</b> HTML, CSS, Basic Programming
+            </p>
+
+            <p>
+                <b>Goal:</b> To become a successful web developer.
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
