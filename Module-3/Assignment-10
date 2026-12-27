@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Async Await User Loader</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f2f2f2;
+        }
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+        th, td {
+            border: 1px solid gray;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background: lightblue;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Async/Await User Loader</h2>
+
+<button onclick="loadUsers()">Load Users</button>
+
+<p id="message"></p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Username</th>
+        </tr>
+    </thead>
+    <tbody id="userTable"></tbody>
+</table>
+
+<script>
+async function loadUsers() {
+
+    let message = document.getElementById("message");
+    let table = document.getElementById("userTable");
+
+    message.innerText = "Loading users...";
+    table.innerHTML = "";
+
+    try {
+        let response = await fetch(
+            "https://jsonplaceholder.typicode.com/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("HTTP Error: " + response.status);
+        }
+
+        let users = await response.json();
+
+        users.forEach(user => {
+            table.innerHTML += `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.username}</td>
+                </tr>`;
+        });
+
+        message.innerText = "Users loaded successfully!";
+
+    } catch (error) {
+        message.innerText = "Error: " + error.message;
+    }
+}
+</script>
+
+</body>
+</html>
