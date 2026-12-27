@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart Application</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f2f2f2;
+        }
+        .product, .cart {
+            background: red;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        button {
+            padding: 7px 12px;
+            margin: 4px;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: green;
+        }
+        th, td {
+            border: 1px solid gray;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: lightblue;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Shopping Cart Application</h2>
+
+<h3>Available Products</h3>
+<div id="products"></div>
+
+<h3>Shopping Cart</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="cartItems"></tbody>
+</table>
+
+<h3>Final Bill: ₹<span id="total">0</span></h3>
+
+<script>
+const products = [
+    {id: 1, name: "Laptop", price: 50000},
+    {id: 2, name: "Mouse", price: 500},
+    {id: 3, name: "Keyboard", price: 1000},
+    {id: 4, name: "Monitor", price: 12000},
+    {id: 5, name: "Headphones", price: 2000}
+];
+
+let cart = [];
+
+function displayProducts() {
+    let output = "";
+
+    products.forEach(p => {
+        output += `
+            <div class="product">
+                <b>${p.name}</b> - ₹${p.price}
+                <button onclick="addToCart(${p.id})">
+                    Add to Cart
+                </button>
+            </div>`;
+    });
+
+    document.getElementById("products").innerHTML = output;
+}
+
+function addToCart(id) {
+    let product = products.find(p => p.id === id);
+    let item = cart.find(p => p.id === id);
+
+    if (item) {
+        item.quantity++;
+    } else {
+        cart.push({...product, quantity: 1});
+    }
+
+    displayCart();
+}
+
+function changeQuantity(id, amount) {
+    let item = cart.find(p => p.id === id);
+
+    if (item) {
+        item.quantity += amount;
+
+        if (item.quantity <= 0) {
+            removeProduct(id);
+        }
+    }
+
+    displayCart();
+}
+
+function removeProduct(id) {
+    cart = cart.filter(p => p.id !== id);
+    displayCart();
+}
+
+function displayCart() {
+    let output = "";
+
+    cart.forEach(item => {
+        output += `
+        <tr>
+            <td>${item.name}</td>
+            <td>₹${item.price}</td>
+            <td>
+                <button onclick="changeQuantity(${item.id}, -1)">-</button>
+                ${item.quantity}
+                <button onclick="changeQuantity(${item.id}, 1)">+</button>
+            </td>
+            <td>₹${item.price * item.quantity}</td>
+            <td>
+                <button onclick="removeProduct(${item.id})">
+                    Remove
+                </button>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("cartItems").innerHTML = output;
+
+    let total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    document.getElementById("total").innerText = total;
+}
+
+displayProducts();
+displayCart();
+</script>
+
+</body>
+</html>
