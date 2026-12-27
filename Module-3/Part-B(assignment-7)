@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f2f2f2;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: powder pink;
+        }
+        th, td {
+            border: 1px pink;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: lightblue;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Management Dashboard</h2>
+
+<h3>Add Student</h3>
+
+<input type="number" id="sid" placeholder="Student ID">
+<input type="text" id="name" placeholder="Name">
+<input type="number" id="age" placeholder="Age">
+<input type="text" id="course" placeholder="Course">
+<input type="number" id="marks" placeholder="Marks">
+
+<button onclick="addStudent()">Add Student</button>
+
+<h3>Dashboard</h3>
+
+<p>Total Students: <span id="total">5</span></p>
+<p>Average Marks: <span id="average">75</span>%</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Marks</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+</table>
+
+<script>
+let students = [
+    {id:101, name:"Rahul", age:20, course:"BCA", marks:80},
+    {id:102, name:"Amit", age:21, course:"BCA", marks:70},
+    {id:103, name:"Priya", age:20, course:"BCA", marks:75},
+    {id:104, name:"Sneha", age:19, course:"BCA", marks:85},
+    {id:105, name:"John", age:21, course:"BCA", marks:65}
+];
+
+function displayStudents() {
+    let table = document.getElementById("studentTable");
+    table.innerHTML = "";
+
+    students.forEach((s, index) => {
+        table.innerHTML += `
+        <tr>
+            <td>${s.id}</td>
+            <td>${s.name}</td>
+            <td>${s.age}</td>
+            <td>${s.course}</td>
+            <td>${s.marks}</td>
+            <td>
+                <button onclick="deleteStudent(${index})">Delete</button>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("total").innerText = students.length;
+
+    let totalMarks = students.reduce((sum, s) => sum + s.marks, 0);
+    let avg = students.length ? (totalMarks / students.length).toFixed(2) : 0;
+
+    document.getElementById("average").innerText = avg;
+}
+
+function addStudent() {
+    let id = document.getElementById("sid").value;
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let course = document.getElementById("course").value;
+    let marks = document.getElementById("marks").value;
+
+    if (!id || !name || !age || !course || marks === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    if (students.some(s => s.id == Number(id))) {
+        alert("Student ID already exists");
+        return;
+    }
+
+    if (Number(marks) < 0 || Number(marks) > 100 || Number(age) <= 0) {
+        alert("Enter valid age and marks");
+        return;
+    }
+
+    students.push({
+        id: Number(id),
+        name: name,
+        age: Number(age),
+        course: course,
+        marks: Number(marks)
+    });
+
+    document.querySelectorAll("input").forEach(input => input.value = "");
+
+    displayStudents();
+}
+
+function deleteStudent(index) {
+    students.splice(index, 1);
+    displayStudents();
+}
+
+displayStudents();
+</script>
+
+</body>
+</html>
