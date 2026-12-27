@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee REST API Integration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f2f2f2;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #result {
+            background: white;
+            padding: 15px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            border: 1px solid gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Employee REST API Integration</h2>
+
+<button onclick="getEmployees()">Get Employees</button>
+
+<button onclick="getEmployee()">Get Employee</button>
+
+<button onclick="createEmployee()">Create Employee</button>
+
+<button onclick="updateEmployee()">Update Employee</button>
+
+<button onclick="deleteEmployee()">Delete Employee</button>
+
+<h3>API Response:</h3>
+
+<div id="result">Click any button to perform an operation.</div>
+
+<script>
+
+const API = "https://jsonplaceholder.typicode.com";
+
+async function apiRequest(url, method = "GET", data = null) {
+
+    let options = {
+        method: method,
+        headers: {
+            "Content-Type": "application/json"
+        }
+    };
+
+    if (data) {
+        options.body = JSON.stringify(data);
+    }
+
+    try {
+        let response = await fetch(API + url, options);
+
+        if (!response.ok) {
+            throw new Error("HTTP Error: " + response.status);
+        }
+
+        if (method === "DELETE") {
+            return {message: "Employee deleted successfully!"};
+        }
+
+        return await response.json();
+
+    } catch (error) {
+        throw error;
+    }
+}
+
+async function getEmployees() {
+    try {
+        let data = await apiRequest("/users");
+        showResult(data);
+    } catch (error) {
+        showError(error);
+    }
+}
+
+async function getEmployee() {
+    try {
+        let data = await apiRequest("/users/1");
+        showResult(data);
+    } catch (error) {
+        showError(error);
+    }
+}
+
+async function createEmployee() {
+    try {
+        let employee = {
+            name: "Rahul",
+            email: "rahul@gmail.com",
+            department: "IT"
+        };
+
+        let data = await apiRequest("/posts", "POST", employee);
+        showResult(data);
+    } catch (error) {
+        showError(error);
+    }
+}
+
+async function updateEmployee() {
+    try {
+        let employee = {
+            id: 1,
+            name: "Rahul Updated",
+            email: "rahul@gmail.com",
+            department: "HR"
+        };
+
+        let data = await apiRequest("/posts/1", "PUT", employee);
+        showResult(data);
+    } catch (error) {
+        showError(error);
+    }
+}
+
+async function deleteEmployee() {
+    try {
+        let data = await apiRequest("/posts/1", "DELETE");
+        showResult(data);
+    } catch (error) {
+        showError(error);
+    }
+}
+
+function showResult(data) {
+    document.getElementById("result").innerText =
+        JSON.stringify(data, null, 2);
+}
+
+function showError(error) {
+    document.getElementById("result").innerText =
+        "Error: " + error.message;
+}
+
+</script>
+
+</body>
+</html>
