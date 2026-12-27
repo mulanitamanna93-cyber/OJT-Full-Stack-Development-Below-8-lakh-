@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Async Await Timer</title>
+</head>
+<body>
+<h2>Async/Await Timer</h2>
+
+<button onclick="startTask()">Start</button>
+
+<p id="output"></p>
+
+<script>
+async function startTask() {
+ document.getElementById("output").innerHTML = "Processing...";
+await new Promise(function(resolve) {
+        setTimeout(resolve, 3000);
+    });
+
+    document.getElementById("output").innerHTML =
+        "Task Completed!";
+}
+</script>
+</body>
+</html>
